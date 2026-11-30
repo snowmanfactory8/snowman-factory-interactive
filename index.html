@@ -1826,6 +1826,18 @@ b;
       z-index: 6;
       animation: imgAnimScanLine 2.4s linear infinite;
     }
+    /* 간지 페이지 배경 이미지 관리자 편집 모드 직접 클릭·드래그&드롭 지원 */
+    body.admin-mode-active .a4-page-divider > div:has(> .divider-bg-img),
+    body.admin-mode-active .divider-bg-wrap {
+      pointer-events: auto !important;
+      z-index: 1;
+      cursor: pointer;
+    }
+    body.admin-mode-active .a4-page-divider > div:has(> .divider-bg-img):hover,
+    body.admin-mode-active .divider-bg-wrap:hover {
+      outline: 2px dashed rgba(56, 189, 248, 0.75);
+      outline-offset: -2px;
+    }
     @page {
       size: A4 landscape;
       margin: 0;
@@ -3722,7 +3734,7 @@ b;
     <footer class="intro-footer">
       <div class="status-hud">
         <div>SYS: <span id="sysStatusText">POINT CLOUD ENGINE ACTIVE</span></div>
-        <div>COORDS: <span id="introCoordDisplay">X: 14.021 | Y: -3.968 | Z: 26.791</span></div>
+        <div>COORDS: <span id="introCoordDisplay">X: 13.316 | Y: 0.140 | Z: 28.043</span></div>
         <div>SCAN RESOLUTION: <span>1mm HIGH PRECISION</span></div>
       </div>
       <div style="font-family: 'Space Grotesk', monospace; font-size: 11px; color: #94a3b8; letter-spacing: 1px;">
@@ -3760,8 +3772,8 @@ b;
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" style="width: 14px; height: 14px;" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg>
         </button>
         <div style="display: flex; align-items: center; gap: 8px;">
-          <span class="admin-page-indicator" id="adminPageIndicator">P.13 / 31</span>
-          <span id="adminHeaderPageTypeBadge" style="font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; font-family: &quot;Space Grotesk&quot;, monospace; letter-spacing: 0.3px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.1); color: rgb(255, 255, 255);">Project</span>
+          <span class="admin-page-indicator" id="adminPageIndicator">P.1 / 31</span>
+          <span id="adminHeaderPageTypeBadge" style="font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; font-family: &quot;Space Grotesk&quot;, monospace; letter-spacing: 0.3px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.1); color: rgb(255, 255, 255);">Cover</span>
         </div>
         <button class="nav-arrow-btn" onclick="goToNextBrochurePage()" title="다음 페이지 (▶)">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" style="width: 14px; height: 14px;" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg>
@@ -3783,87 +3795,24 @@ b;
         <div class="admin-context-card">
           <div class="admin-context-header">
             <span class="admin-context-badge">
-              <span style="width: 6px; height: 6px; border-radius: 50%; background: #ff9f0a; display: inline-block;"></span>
-              <span>Project</span>
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #30d158; display: inline-block;"></span>
+              <span>Cover</span>
             </span>
-            <span style="font-size: 11px; color: var(--apple-label-tertiary); font-weight: 500;">Page 13</span>
+            <span style="font-size: 11px; color: var(--apple-label-tertiary); font-weight: 500;">Page 1</span>
           </div>
           <div>
-            <h4 class="admin-context-title">프로젝트 쇼케이스</h4>
-            <p class="admin-context-desc">레이아웃 템플릿(6종) 및 대표 사진/성과 지표 편집</p>
+            <h4 class="admin-context-title">브로슈어 표지</h4>
+            <p class="admin-context-desc">메인 타이틀, 회사 슬로건 및 발행 연도</p>
           </div>
           <div class="admin-context-actions">
             
-          <!-- 프로젝트 DB 연동 UI -->
-          <div style="font-size: 11px; font-weight: 600; color: var(--apple-label-secondary); margin-bottom: 3px;">연동된 프로젝트 실적 DB</div>
-          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px; width: 100%; min-width: 0; box-sizing: border-box;">
-            <select onchange="linkProjectPageToDb(this.value)" style="flex: 1 1 0%; width: 0px; min-width: 0px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: rgb(15, 23, 42); border: 0.5px solid rgba(255, 255, 255, 0.22); color: rgb(248, 250, 252); padding: 6px 8px; border-radius: var(--apple-radius-sm); font-size: 11.5px; cursor: pointer; color-scheme: dark; box-sizing: border-box;">
-              <option value="p_1794790642642" style="background: #0f172a; color: #f8fafc;">2026 [BIM] 광명 CM병원 BIM 용역</option><option value="p_1794790792956" style="background: #0f172a; color: #f8fafc;">2026 [BIM] 대구청  제1기동대 BIM용역</option><option value="p_1794790834922" style="background: #0f172a; color: #f8fafc;">2026 [BIM] 충청지역본부 청사 건립 설계용역(BIM)</option><option value="p_1794790629594" style="background: #0f172a; color: #f8fafc;">2026 [BIM] 커피그라인더 전시관 BIM 용역</option><option value="p_1794379319132" style="background: #0f172a; color: #f8fafc;">2026 [SCAN] 강화군 제3장학관 3D 스캐닝 및 역설계 용역</option><option value="p_1794379519021" style="background: #0f172a; color: #f8fafc;">2026 [SCAN] 서대문구 구립신가경로당 그린리모델링 역설계 용역</option><option value="p_1794379563067" style="background: #0f172a; color: #f8fafc;">2026 [SCAN] 양주시 보건소 그린리모델링 역설계 용역</option><option value="p_1794208912306" style="background: #0f172a; color: #f8fafc;">2026 [RND] Care-tail 모바일 &amp; 플랫폼 연구 개발</option><option value="p_101" style="background: #0f172a; color: #f8fafc;">2025 [BIM] 담바우 에너지공급센터 BIM 용역</option><option value="p_1794790958077" style="background: #0f172a; color: #f8fafc;">2025 [BIM] 북천안 데이터센터 BIM 용역</option><option value="p_1794790993549" style="background: #0f172a; color: #f8fafc;">2025 [BIM] 영은페이퍼 충무로 사옥 실시 BIM</option><option value="p_1794790978492" selected="" style="background: #0f172a; color: #f8fafc;">2025 [BIM] 인천통합보훈회관 건립사업 설계용역</option><option value="p_1794379293390" style="background: #0f172a; color: #f8fafc;">2025 [SCAN] 강화군 제2장학관 3D 스캐닝 및 역설계 용역</option><option value="p_1794379498204" style="background: #0f172a; color: #f8fafc;">2025 [SCAN] 은빛 홍삼 경로당 그린리모델링 역설계 용역</option><option value="p_1794379271471" style="background: #0f172a; color: #f8fafc;">2024 [BIM] 보라매병원 중정 역설계 및 증축공사 실시설계</option><option value="p_1794791093443" style="background: #0f172a; color: #f8fafc;">2024 [BIM] 서림산업 김포공장 신축공사 BIM 용역</option><option value="p_1794791018701" style="background: #0f172a; color: #f8fafc;">2024 [BIM] Neom Spine Concrete Type B BIM용역</option><option value="p_1794791046063" style="background: #0f172a; color: #f8fafc;">2024 [BIM] Post Tower 건립공사 BIM 설계용역</option><option value="p_206" style="background: #0f172a; color: #f8fafc;">2024 [SCAN] 페어필드바이메리어트 호텔 3D 스캔 용역</option><option value="p_301" style="background: #0f172a; color: #f8fafc;">2024 [XR] 현대건설 스마트 건설현장 혼합현실(MR) 시공 가이드 실증</option><option value="p_302" style="background: #0f172a; color: #f8fafc;">2024 [XR] Uncommon Canvas 가상 건축 IP 인터랙티브 메타버스 아카이브</option><option value="p_401" style="background: #0f172a; color: #f8fafc;">2024 [SIMULATION] 춘천 제로에너지 공동주택 단지 일조·음영 및 에너지 효율 해석</option><option value="p_1794209130514" style="background: #0f172a; color: #f8fafc;">2024 [RND] FOM 고밀형 음압병동 설계안 BIM용역</option><option value="p_1794791142948" style="background: #0f172a; color: #f8fafc;">2023 [BIM] 대한항공 엔진정비공장 BIM설계용역</option><option value="p_1794791120649" style="background: #0f172a; color: #f8fafc;">2023 [BIM] 해성푸드원 식품공장 신축공사 BIM설계용역</option><option value="p_201" style="background: #0f172a; color: #f8fafc;">2023 [SCAN] 보라매병원 대강당 3D 스캔 용역</option><option value="p_303" style="background: #0f172a; color: #f8fafc;">2023 [XR] 해성푸드원 식품 제조 스마트 팩토리 XR 공정 시뮬레이션</option><option value="p_402" style="background: #0f172a; color: #f8fafc;">2023 [SIMULATION] 담바우 산림에너지 자립마을 열원 공급 배관망 유체 유동 해석</option><option value="p_501" style="background: #0f172a; color: #f8fafc;">2023 [CONSULTING] 연성대학교 실내건축과 스마트경영 교육 지원</option><option value="p_1794877352304" style="background: #0f172a; color: #f8fafc;">2022 [BIM] 인천경찰특공대 훈련시설 증축공사 BIM용역</option><option value="p_1794877338272" style="background: #0f172a; color: #f8fafc;">2022 [BIM] 종합실습타운 증축사업 BIM용역</option><option value="p_304" style="background: #0f172a; color: #f8fafc;">2022 [XR] HoloLens 2 기반 복합설비 배관 유지관리 증강현실(AR) 시스템</option><option value="p_403" style="background: #0f172a; color: #f8fafc;">2022 [SIMULATION] 마곡 R&amp;D 센터 외피 열관류율 및 건물에너지소비량 정밀 평가</option><option value="p_1794877297430" style="background: #0f172a; color: #f8fafc;">2021 [BIM] 대구보훈병원 재활센터 건립공사 BIM용역</option><option value="p_1794877316612" style="background: #0f172a; color: #f8fafc;">2021 [BIM] 신동초등학교 이전 신축공사 BIM용역</option><option value="p_305" style="background: #0f172a; color: #f8fafc;">2021 [XR] VR 기반 가상 건축 모델 하우스 품평 인터랙션 시스템</option><option value="p_404" style="background: #0f172a; color: #f8fafc;">2021 [SIMULATION] 송도 스마트 그린 빌딩 탄소배출량 생애주기(LCA) 시뮬레이션</option>
-            </select>
-            <button type="button" class="admin-btn" onclick="openProjectDbModal()" title="프로젝트 실적 엑셀 DB 열기" style="width: 32px; height: 30px; padding: 0; flex: 0 0 32px; min-width: 32px; display: inline-flex; align-items: center; justify-content: center;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="table" aria-hidden="true" style="width: 13px; height: 13px; color: #38bdf8;" class="lucide lucide-table"><path d="M12 3v18"></path><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path></svg>
-            </button>
+          <div style="background: rgba(255, 255, 255, 0.04); border: 0.5px solid rgba(255, 255, 255, 0.08); border-radius: var(--apple-radius-md); padding: 12px 14px; font-size: 12px; color: var(--apple-label-secondary); line-height: 1.5;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; font-weight: 600; color: #ffffff;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="edit-3" aria-hidden="true" style="width: 13px; height: 13px; color: #30d158;" class="lucide lucide-edit-3"><path d="M13 21h8"></path><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>
+              <span>직접 편집 가이드</span>
+            </div>
+            화면의 텍스트를 직접 클릭하여 브로슈어 타이틀과 슬로건을 즉시 수정할 수 있습니다.
           </div>
-
-          <div class="admin-divider" style="margin: 4px 0;"></div>
-
-          <div style="font-size: 11px; font-weight: 600; color: var(--apple-label-secondary); margin-bottom: 2px;">프로젝트 내용 및 뱃지 제어</div>
-          
-          <button class="admin-btn" onclick="openAiProjectDescModal()" title="Codex CLI로 프로젝트 요약 설명문과 불릿 항목을 자동 작성" style="background: linear-gradient(135deg, rgba(94, 92, 230, 0.25), rgba(10, 132, 255, 0.22)); border: 0.5px solid rgba(100, 210, 255, 0.45); color: #ffffff; margin-bottom: 4px;">
-            <div class="btn-left">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" style="width: 13px; height: 13px; color: #64d2ff;" class="lucide lucide-sparkles"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
-              <span>AI 설명·불릿 자동 작성 (Codex)</span>
-            </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" style="width: 13px; height: 13px; opacity: 0.65;" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg>
-          </button>
-
-          <div class="admin-btn-group-2">
-            <button class="admin-btn primary" onclick="addProjectDescBullet()" title="새로운 내용 불릿 항목을 리스트에 즉시 추가">
-              <div class="btn-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" aria-hidden="true" style="width: 13px; height: 13px;" class="lucide lucide-plus-circle"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
-                <span>+ 내용 추가</span>
-              </div>
-            </button>
-            <button class="admin-btn danger" onclick="removeProjectDescBullet()" title="프로젝트 내용 항목을 삭제">
-              <div class="btn-left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="minus-circle" aria-hidden="true" style="width: 13px; height: 13px; color: #ff453a;" class="lucide lucide-minus-circle"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
-                <span>- 내용 삭제</span>
-              </div>
-            </button>
-          </div>
-
-          <button class="admin-btn" onclick="toggleProjectAwardBanner()" title="인증/어워드 뱃지 추가 또는 삭제">
-            <div class="btn-left">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" aria-hidden="true" style="width: 13px; height: 13px; color: #ff9f0a;" class="lucide lucide-award"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
-              <span>+ 뱃지 추가</span>
-            </div>
-          </button>
-
-          <div class="admin-divider" style="margin: 4px 0;"></div>
-
-          <button class="admin-btn" onclick="showAdminSubview('changeLayout')" title="1열 전면형, 2열 분할형, 3단 그리드형 등 6종 템플릿 중 선택">
-            <div class="btn-left">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-template" aria-hidden="true" style="width: 14px; height: 14px; color: #bf5af2;" class="lucide lucide-layout-template"><rect width="18" height="7" x="3" y="3" rx="1"></rect><rect width="9" height="7" x="3" y="14" rx="1"></rect><rect width="5" height="7" x="16" y="14" rx="1"></rect></svg>
-              <span>레이아웃 템플릿 변경 (6종)</span>
-            </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" style="width: 13px; height: 13px; opacity: 0.5;" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg>
-          </button>
-
-          <button class="admin-btn" onclick="triggerPageImagePicker()" title="현재 프로젝트 페이지의 대표 사진/도면 교체">
-            <div class="btn-left">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image" aria-hidden="true" style="width: 14px; height: 14px; color: #30d158;" class="lucide lucide-image"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
-              <span>대표 이미지 교체</span>
-            </div>
-            <span style="font-size: 9.5px; opacity: 0.6;">Upload</span>
-          </button>
-
-          <button class="admin-btn" onclick="openProjectDbModal()" title="전체 프로젝트 DB 관리창 열기">
-            <div class="btn-left">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="database" aria-hidden="true" style="width: 14px; height: 14px; color: var(--apple-label-secondary);" class="lucide lucide-database"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
-              <span>전체 프로젝트 DB 관리</span>
-            </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" style="width: 13px; height: 13px; opacity: 0.5;" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg>
-          </button>
         
           </div>
         </div>
@@ -4275,41 +4224,19 @@ b;
             </tr>
           </thead>
           <tbody id="projectDbTableBody">
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.07); transition: background 0.15s;" onmouseenter="this.style.background='rgba(255,255,255,0.03)'" onmouseleave="this.style.background='transparent'">
-          <td style="padding: 8px 10px; color: #64748b; text-align: center; font-family: monospace;">1</td>
-          <td style="padding: 8px 12px;">
-            <input type="number" value="2023" onchange="updateProjectDbField('p_501', 'year', this.value)" style="width: 75px; background: rgb(15, 23, 42); border: 1px solid rgba(255, 255, 255, 0.16); color: rgb(56, 189, 248); font-weight: 700; padding: 4px 8px; border-radius: 4px; font-family: monospace;">
-          </td>
-          <td style="padding: 8px 12px;">
-            <select onchange="updateProjectDbField('p_501', 'category', this.value)" style="width: 100%; background: rgb(15, 23, 42); border: 1px solid rgba(255, 255, 255, 0.16); color: rgb(241, 245, 249); padding: 4px 6px; border-radius: 4px; font-size: 11.5px;">
-              <option value="bim">01. BIM</option>
-              <option value="scan">02. 3D 스캐닝</option>
-              <option value="xr">03. 공간 컴퓨팅</option>
-              <option value="simulation">04. 시뮬레이션</option>
-              <option value="consulting" selected="">05. 교육/컨설팅</option>
-              <option value="rnd">06. 미래건축 R&amp;D</option>
-            </select>
-          </td>
-          <td style="padding: 8px 10px;">
-            <input type="text" value="연성대학교 실내건축과 스마트경영 교육 지원" onchange="updateProjectDbField('p_501', 'name', this.value)" placeholder="프로젝트명 입력" style="width: 100%; box-sizing: border-box; background: rgb(15, 23, 42); border: 1px solid rgba(255, 255, 255, 0.16); color: rgb(255, 255, 255); padding: 4px 8px; border-radius: 4px; font-size: 12px;">
-          </td>
-          <td style="padding: 8px 10px;">
-            <input type="text" value="연성대학교" onchange="updateProjectDbField('p_501', 'client', this.value)" placeholder="사이다건축사사무소" style="width: 100%; box-sizing: border-box; background: rgb(15, 23, 42); border: 1px solid rgba(255, 255, 255, 0.16); color: rgb(248, 250, 252); font-size: 11.5px; padding: 4px 8px; border-radius: 4px;">
-          </td>
-          <td style="padding: 8px 8px; text-align: center;">
-            <button onclick="deleteProjectDbRow('p_501')" title="삭제" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; width: 26px; height: 26px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" style="width: 13px; height: 13px;" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            </button>
-          </td>
-        </tr>
-      </tbody>
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 30px; color: #64748b;">
+              등록된 프로젝트가 없거나 검색 조건과 일치하는 항목이 없습니다.
+            </td>
+          </tr>
+        </tbody>
         </table>
       </div>
 
       <!-- Modal Footer -->
       <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); background: rgba(15, 23, 42, 0.95);">
         <div style="font-size: 12px; color: #64748b;">
-          총 <span id="projectDbTotalCount" style="color: #38bdf8; font-weight: 700;">37</span>건 등록됨 (수정 후 반드시 [저장 및 간지 반영]을 눌러주세요)
+          총 <span id="projectDbTotalCount" style="color: #38bdf8; font-weight: 700;">0</span>건 등록됨 (수정 후 반드시 [저장 및 간지 반영]을 눌러주세요)
         </div>
         <div style="display: flex; align-items: center; gap: 10px;">
           <button onclick="closeProjectDbModal()" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #cbd5e1; padding: 8px 16px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
@@ -6313,7 +6240,7 @@ BIM 모델 ISO (단면)
     <main class="a4-stage">
       
       <!-- Side Nav Arrows -->
-      <button class="stage-arrow-btn left" id="viewerPrevBtn" onclick="prevPage()" title="이전 페이지">
+      <button class="stage-arrow-btn left" id="viewerPrevBtn" onclick="prevPage()" title="이전 페이지" disabled="">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" style="width: 26px; height: 26px;" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg>
       </button>
       <button class="stage-arrow-btn right" id="viewerNextBtn" onclick="nextPage()" title="다음 페이지">
@@ -6323,7 +6250,7 @@ BIM 모델 ISO (단면)
       <!-- The A4 Sheet Scaler Wrapper -->
       <div class="a4-sheet-scaler" id="a4SheetScaler" style="--sheet-scale: 0.8717;">
         <!-- The A4 Sheet Box -->
-        <div class="a4-landscape-sheet" id="a4Sheet" data-brochure-ts="1796027731688">
+        <div class="a4-landscape-sheet" id="a4Sheet" data-brochure-ts="1796027966074">
         
         <!-- ============================================================ -->
         <!-- A4 PAGE 1: COVER (지명원 표지 원본 레이아웃)                 -->
@@ -6454,7 +6381,7 @@ BIM 모델 ISO (단면)
                   <g id="childNodesLayer"><g class="category-dots-group" data-id="bim"><animateTransform attributeName="transform" type="rotate" from="0 180 125" to="360 180 125" dur="24s" repeatCount="indefinite"></animateTransform><g class="child-node-group"><circle class="child-white-dot" cx="247.88225099390857" cy="57.117749006091444" r="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="247.88225099390857" cy="192.88225099390854" r="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="112.11774900609144" cy="192.88225099390857" r="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="112.11774900609143" cy="57.117749006091444" r="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.6" opacity="1"></circle></g></g><g class="category-dots-group" data-id="scan"><animateTransform attributeName="transform" type="rotate" from="360 500 125" to="0 500 125" dur="32s" repeatCount="indefinite"></animateTransform><g class="child-node-group"><circle class="child-white-dot" cx="596" cy="125" r="6" fill="#ffffff" stroke="#0284c7" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="404" cy="125.00000000000001" r="6" fill="#ffffff" stroke="#0284c7" stroke-width="2.6" opacity="1"></circle></g></g><g class="category-dots-group" data-id="xr"><animateTransform attributeName="transform" type="rotate" from="0 820 125" to="360 820 125" dur="20s" repeatCount="indefinite"></animateTransform><g class="child-node-group"><circle class="child-white-dot" cx="916" cy="125" r="6" fill="#ffffff" stroke="#4f46e5" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="724" cy="125.00000000000001" r="6" fill="#ffffff" stroke="#4f46e5" stroke-width="2.6" opacity="1"></circle></g></g><g class="category-dots-group" data-id="consulting"><animateTransform attributeName="transform" type="rotate" from="360 180 335" to="0 180 335" dur="36s" repeatCount="indefinite"></animateTransform><g class="child-node-group"><circle class="child-white-dot" cx="247.88225099390857" cy="267.11774900609146" r="6" fill="#ffffff" stroke="#0d9488" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="247.88225099390857" cy="402.88225099390854" r="6" fill="#ffffff" stroke="#0d9488" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="112.11774900609144" cy="402.88225099390854" r="6" fill="#ffffff" stroke="#0d9488" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="112.11774900609143" cy="267.11774900609146" r="6" fill="#ffffff" stroke="#0d9488" stroke-width="2.6" opacity="1"></circle></g></g><g class="category-dots-group" data-id="simulation"><animateTransform attributeName="transform" type="rotate" from="0 500 335" to="360 500 335" dur="28s" repeatCount="indefinite"></animateTransform><g class="child-node-group"><circle class="child-white-dot" cx="596" cy="335" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="404" cy="335" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="2.6" opacity="1"></circle></g></g><g class="category-dots-group" data-id="rnd"><animateTransform attributeName="transform" type="rotate" from="360 820 335" to="0 820 335" dur="22s" repeatCount="indefinite"></animateTransform><g class="child-node-group"><circle class="child-white-dot" cx="820" cy="239" r="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="903.1384387633061" cy="383" r="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2.6" opacity="1"></circle></g><g class="child-node-group"><circle class="child-white-dot" cx="736.8615612366939" cy="383" r="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2.6" opacity="1"></circle></g></g></g>
 
                   <!-- 6 Parent Category Nodes Layer (중앙 수평 1열) -->
-                  <g id="parentNodesLayer"><g class="parent-node-group  " data-id="bim" title="더블클릭하여 상위/하위 카테고리 텍스트 및 노드 편집"><circle class="parent-outer-ring" cx="180" cy="125" r="78" fill="none" stroke="#1e3a8a" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="180" cy="125" r="66" fill="#1e3a8a" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="180" y="118">BIM</text><text class="parent-node-subtext" x="180" y="145">건축정보모델링</text></g><g class="parent-node-group  " data-id="scan" title="더블클릭하여 상위/하위 카테고리 텍스트 및 노드 편집"><circle class="parent-outer-ring" cx="500" cy="125" r="78" fill="none" stroke="#0284c7" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="500" cy="125" r="66" fill="#0284c7" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="500" y="118">3D 스캐닝</text><text class="parent-node-subtext" x="500" y="145">3D Scan</text></g><g class="parent-node-group  " data-id="xr" title="더블클릭하여 상위/하위 카테고리 텍스트 및 노드 편집"><circle class="parent-outer-ring" cx="820" cy="125" r="78" fill="none" stroke="#4f46e5" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="820" cy="125" r="66" fill="#4f46e5" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="820" y="118">공간 컴퓨팅</text><text class="parent-node-subtext" x="820" y="145">Spatial XR</text></g><g class="parent-node-group  " data-id="consulting" title="더블클릭하여 상위/하위 카테고리 텍스트 및 노드 편집"><circle class="parent-outer-ring" cx="180" cy="335" r="78" fill="none" stroke="#0d9488" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="180" cy="335" r="66" fill="#0d9488" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="180" y="328">교육/컨설팅</text><text class="parent-node-subtext" x="180" y="355">Education/Consulting</text></g><g class="parent-node-group  " data-id="simulation" title="더블클릭하여 상위/하위 카테고리 텍스트 및 노드 편집"><circle class="parent-outer-ring" cx="500" cy="335" r="78" fill="none" stroke="#0891b2" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="500" cy="335" r="66" fill="#0891b2" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="500" y="328">시뮬레이션</text><text class="parent-node-subtext" x="500" y="355">Simulation</text></g><g class="parent-node-group  " data-id="rnd" title="더블클릭하여 상위/하위 카테고리 텍스트 및 노드 편집"><circle class="parent-outer-ring" cx="820" cy="335" r="78" fill="none" stroke="#3b82f6" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="820" cy="335" r="66" fill="#3b82f6" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="820" y="328">연구</text><text class="parent-node-subtext" x="820" y="355">Research</text></g></g>
+                  <g id="parentNodesLayer"><g class="parent-node-group  " data-id="bim"><circle class="parent-outer-ring" cx="180" cy="125" r="78" fill="none" stroke="#1e3a8a" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="180" cy="125" r="66" fill="#1e3a8a" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="180" y="118">BIM</text><text class="parent-node-subtext" x="180" y="145">건축정보모델링</text></g><g class="parent-node-group  " data-id="scan"><circle class="parent-outer-ring" cx="500" cy="125" r="78" fill="none" stroke="#0284c7" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="500" cy="125" r="66" fill="#0284c7" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="500" y="118">3D 스캐닝</text><text class="parent-node-subtext" x="500" y="145">3D Scan</text></g><g class="parent-node-group  " data-id="xr"><circle class="parent-outer-ring" cx="820" cy="125" r="78" fill="none" stroke="#4f46e5" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="820" cy="125" r="66" fill="#4f46e5" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="820" y="118">공간 컴퓨팅</text><text class="parent-node-subtext" x="820" y="145">Spatial XR</text></g><g class="parent-node-group  " data-id="consulting"><circle class="parent-outer-ring" cx="180" cy="335" r="78" fill="none" stroke="#0d9488" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="180" cy="335" r="66" fill="#0d9488" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="180" y="328">교육/컨설팅</text><text class="parent-node-subtext" x="180" y="355">Education/Consulting</text></g><g class="parent-node-group  " data-id="simulation"><circle class="parent-outer-ring" cx="500" cy="335" r="78" fill="none" stroke="#0891b2" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="500" cy="335" r="66" fill="#0891b2" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="500" y="328">시뮬레이션</text><text class="parent-node-subtext" x="500" y="355">Simulation</text></g><g class="parent-node-group  " data-id="rnd"><circle class="parent-outer-ring" cx="820" cy="335" r="78" fill="none" stroke="#3b82f6" stroke-opacity="0.22" stroke-width="1.2"></circle><circle class="parent-node-circle" cx="820" cy="335" r="66" fill="#3b82f6" stroke="#ffffff" stroke-width="2" filter="url(#nodeGlow)"></circle><text class="parent-node-text" x="820" y="328">연구</text><text class="parent-node-subtext" x="820" y="355">Research</text></g></g>
                 </g>
               </svg>
             </div>
@@ -6483,7 +6410,7 @@ BIM 모델 ISO (단면)
         <div class="a4-page-content" id="custom-page-1794203670411" data-category="bim" style="display: none;">
         <div class="a4-page-divider" style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #080d1a; color: #ffffff; display: flex; flex-direction: column; justify-content: flex-start; padding: 50px 58px; box-sizing: border-box; background-image: radial-gradient(circle at 10% 25%, rgba(0,112,243,0.16) 0%, transparent 45%), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 32px 32px, 32px 32px;">
           
-          <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 54%; opacity: 0.32; pointer-events: none; mix-blend-mode: screen; mask-image: linear-gradient(to left, black 35%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 35%, transparent 100%);">
+          <div style="position: absolute; inset: 0px 0px 0px auto; width: 54%; opacity: 0.3; pointer-events: none; mix-blend-mode: screen; mask-image: linear-gradient(to left, black 35%, transparent 100%);">
             <img src="assets/project_01/point_cloud.png" alt="카테고리 비주얼" class="divider-bg-img" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.2);" title="클릭: 파일 선택 | Ctrl+V: 클립보드 이미지 붙여넣기 | 드래그&amp;드롭 지원" loading="eager">
           </div>
 
@@ -7579,6 +7506,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-custom">
           <div class="legend-matrix legend-matrix-custom" style="display:grid;grid-template-columns:50fr 50fr;gap:1.5px;width:44px;height:36px;">
             <div style="display:grid;grid-template-rows:50fr 50fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">1</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">2</div></div><div style="display:grid;grid-template-rows:33fr 33fr 34fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">3</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">4</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">5</div></div>
@@ -7612,6 +7585,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -9451,6 +9470,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-custom">
           <div class="legend-matrix legend-matrix-custom" style="display:grid;grid-template-rows:70fr 30fr;gap:1.5px;width:44px;height:36px;">
             <div style="display:grid;grid-template-columns:100fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">1</div></div><div style="display:grid;grid-template-columns:33fr 34fr 33fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">2</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">3</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">4</div></div>
@@ -9479,6 +9544,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -10671,6 +10782,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-custom">
           <div class="legend-matrix legend-matrix-custom" style="display:grid;grid-template-rows:60fr 40fr;gap:1.5px;width:44px;height:36px;">
             <div style="display:grid;grid-template-columns:60fr 40fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">1</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">2</div></div><div style="display:grid;grid-template-columns:33fr 34fr 33fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">3</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">4</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">5</div></div>
@@ -10704,6 +10861,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -11036,6 +11239,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -12497,6 +12746,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-custom" data-layout="project-custom" data-custom-spec="{&quot;direction&quot;:&quot;cols&quot;,&quot;groups&quot;:[{&quot;size&quot;:60,&quot;cells&quot;:[50,50]},{&quot;size&quot;:40,&quot;cells&quot;:[25,25,25,25]}]}" style="display: grid !important; grid-template-columns: 60fr 40fr !important; gap: 2px; width: 100%; height: 100%; min-width: 0; min-height: 0;">
@@ -12587,6 +12882,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -14830,6 +15171,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-grid2x2" data-layout="project-grid2x2">
@@ -14907,6 +15294,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -16923,6 +17356,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-custom" data-layout="project-custom" data-custom-spec="{&quot;direction&quot;:&quot;cols&quot;,&quot;groups&quot;:[{&quot;size&quot;:60,&quot;cells&quot;:[50,50]},{&quot;size&quot;:40,&quot;cells&quot;:[33,34,33]}]}" style="display: grid !important; grid-template-columns: 60fr 40fr !important; gap: 2px; width: 100%; height: 100%; min-width: 0; min-height: 0;">
@@ -17012,6 +17491,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (Classic 3컷 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -20038,6 +20563,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual">
@@ -20141,6 +20712,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -21232,6 +21849,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-grid2x2" data-layout="project-grid2x2">
@@ -21309,6 +21972,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -23288,6 +23997,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-custom" data-layout="project-custom" data-custom-spec="{&quot;direction&quot;:&quot;rows&quot;,&quot;groups&quot;:[{&quot;size&quot;:70,&quot;cells&quot;:[100]},{&quot;size&quot;:30,&quot;cells&quot;:[33,34,33]}]}" style="display: grid !important; grid-template-rows: 70fr 30fr !important; gap: 2px; width: 100%; height: 100%; min-width: 0; min-height: 0;">
@@ -23368,6 +24123,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -25494,6 +26295,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-classic" data-layout="project-classic">
@@ -25569,6 +26416,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -27526,6 +28419,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-custom" data-layout="project-custom" data-custom-spec="{&quot;direction&quot;:&quot;rows&quot;,&quot;groups&quot;:[{&quot;size&quot;:80,&quot;cells&quot;:[100]},{&quot;size&quot;:50,&quot;cells&quot;:[100]}]}" style="display: grid !important; grid-template-rows: 80fr 50fr !important; gap: 2px; width: 100%; height: 100%; min-width: 0; min-height: 0;">
@@ -27594,6 +28533,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -28142,6 +29127,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-custom" data-layout="project-custom" data-custom-spec="{&quot;direction&quot;:&quot;cols&quot;,&quot;groups&quot;:[{&quot;size&quot;:60,&quot;cells&quot;:[50,50]},{&quot;size&quot;:40,&quot;cells&quot;:[33,33,34]}]}" style="display: grid !important; grid-template-columns: 60fr 40fr !important; gap: 2px; width: 100%; height: 100%; min-width: 0; min-height: 0;">
@@ -28229,6 +29260,52 @@ BIM 모델 ISO (단면)
 
           <!-- 4. 좌측 하단 이미지별 설명 범례 (레이아웃 템플릿 연동) -->
           
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -30819,6 +31896,52 @@ BIM 모델 ISO (단면)
       
       
       
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
         </div>
       
             <div class="project-right-visual project-split2-3" data-layout="project-split2-3" style="display: flex; flex-direction: column; gap: 2px; height: 100%; min-height: 0;">
@@ -31248,6 +32371,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-custom">
           <div class="legend-matrix legend-matrix-custom" style="display:grid;grid-template-columns:60fr 40fr;gap:1.5px;width:44px;height:36px;">
             <div style="display:grid;grid-template-rows:50fr 50fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">1</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">2</div></div><div style="display:grid;grid-template-rows:33fr 34fr 33fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">3</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">4</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">5</div></div>
@@ -31281,6 +32450,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -32056,6 +33271,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-custom">
           <div class="legend-matrix legend-matrix-custom" style="display:grid;grid-template-columns:70fr 30fr;gap:1.5px;width:44px;height:36px;">
             <div style="display:grid;grid-template-rows:50fr 50fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">1</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">2</div></div><div style="display:grid;grid-template-rows:50fr 50fr;gap:1.5px;width:100%;height:100%;min-width:0;min-height:0;"><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">3</div><div class="legend-cell" style="width:100%;height:100%;min-width:0;min-height:0;font-size:8px;">4</div></div>
@@ -32084,6 +33345,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -33855,6 +35162,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-classic">
           <div class="legend-matrix legend-matrix-classic">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div>
@@ -33878,6 +35231,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -36902,6 +38301,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-grid2x2">
           <div class="legend-matrix legend-matrix-grid2x2">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div><div class="legend-cell">4</div>
@@ -36930,6 +38375,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -39996,6 +41487,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-classic">
           <div class="legend-matrix legend-matrix-classic">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div>
@@ -40019,6 +41556,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -42920,6 +44503,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-grid2x2">
           <div class="legend-matrix legend-matrix-grid2x2">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div><div class="legend-cell">4</div>
@@ -42948,6 +44577,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -45633,6 +47308,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-grid2x2">
           <div class="legend-matrix legend-matrix-grid2x2">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div><div class="legend-cell">4</div>
@@ -45661,6 +47382,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -48274,6 +50041,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-grid2x2">
           <div class="legend-matrix legend-matrix-grid2x2">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div><div class="legend-cell">4</div>
@@ -48302,6 +50115,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -50857,6 +52716,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-split2-cols">
           <div class="legend-matrix legend-matrix-split2-cols">
             <div class="legend-cell">1</div><div class="legend-cell">2</div>
@@ -50875,6 +52780,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -52669,6 +54620,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-classic">
           <div class="legend-matrix legend-matrix-classic">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div>
@@ -52692,6 +54689,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -53783,6 +55826,52 @@ BIM 모델 ISO (단면)
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <div class="project-image-legend" data-layout-legend="project-classic">
           <div class="legend-matrix legend-matrix-classic">
             <div class="legend-cell">1</div><div class="legend-cell">2</div><div class="legend-cell">3</div>
@@ -53806,6 +55895,52 @@ BIM 모델 ISO (단면)
         
           </div>
         </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       
       
       
@@ -54348,10 +56483,10 @@ BIM 모델 ISO (단면)
 
       <!-- Center Nav -->
       <div class="bottom-center-nav">
-        <button type="button" class="page-step-btn" id="btnFirst" onclick="goToFirstPage()" title="첫 페이지(표지)로 이동">
+        <button type="button" class="page-step-btn" id="btnFirst" onclick="goToFirstPage()" title="첫 페이지(표지)로 이동" disabled="">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevrons-left" aria-hidden="true" style="width: 18px; height: 18px;" class="lucide lucide-chevrons-left"><path d="m11 17-5-5 5-5"></path><path d="m18 17-5-5 5-5"></path></svg>
         </button>
-        <button type="button" class="page-step-btn" id="btnPrev" onclick="prevPage()" title="이전 페이지">
+        <button type="button" class="page-step-btn" id="btnPrev" onclick="prevPage()" title="이전 페이지" disabled="">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" style="width: 18px; height: 18px;" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg>
         </button>
 
@@ -59066,7 +61201,7 @@ BIM 모델 ISO (단면)
       return `
         <div class="a4-page-divider" style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #080d1a; color: #ffffff; display: flex; flex-direction: column; justify-content: flex-start; padding: 50px 58px; box-sizing: border-box; background-image: radial-gradient(circle at 10% 25%, rgba(0,112,243,0.16) 0%, transparent 45%), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 32px 32px, 32px 32px;">
           
-          <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 54%; opacity: 0.32; pointer-events: none; mix-blend-mode: screen; mask-image: linear-gradient(to left, black 35%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 35%, transparent 100%);">
+          <div class="divider-bg-wrap" style="position: absolute; right: 0; top: 0; bottom: 0; width: 54%; opacity: 0.32; pointer-events: none; mix-blend-mode: screen; mask-image: linear-gradient(to left, black 35%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 35%, transparent 100%);">
             <img src="${meta.bgImg}" alt="카테고리 비주얼" class="admin-editable-img divider-bg-img" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.2);">
           </div>
 
@@ -59816,6 +61951,12 @@ BIM 모델 ISO (단면)
         `;
       } else if (info.type === 'divider') {
         const cat = info.catKey || 'bim';
+        const bgImgEl = currentPage ? (currentPage.querySelector('.divider-bg-img') || currentPage.querySelector('img')) : null;
+        const bgWrapEl = bgImgEl ? bgImgEl.parentElement : null;
+        const curOpacityPct = bgWrapEl && bgWrapEl.style.opacity !== ''
+          ? Math.round(Math.max(0.1, Math.min(1, parseFloat(bgWrapEl.style.opacity) || 0.32)) * 100)
+          : 32;
+        const isFullBg = !!(bgWrapEl && bgWrapEl.style.width === '100%');
         actionsHTML = `
           <button class="admin-btn primary" onclick="openProjectDbModalForCategory('${cat}')" title="현재 간지(${cat.toUpperCase()}) 실적 DB를 열고 편집">
             <div class="btn-left">
@@ -59839,6 +61980,41 @@ BIM 모델 ISO (단면)
               <option style="background: #0f172a; color: #f8fafc;" value="rnd" ${cat === 'rnd' ? 'selected' : ''}>06. 미래건축 R&D</option>
             </select>
           </div>
+
+          <div class="admin-divider" style="margin: 4px 0;"></div>
+
+          <button class="admin-btn" onclick="triggerDividerBgImagePicker()" title="간지 배경 이미지 교체 (파일 선택 · Ctrl+V · 드래그&드롭 지원)">
+            <div class="btn-left">
+              <i data-lucide="image" style="width: 14px; height: 14px; color: #30d158;"></i>
+              <span>배경 이미지 교체</span>
+            </div>
+            <span style="font-size: 9.5px; opacity: 0.6;">Upload</span>
+          </button>
+
+          <div style="background: rgba(0, 0, 0, 0.22); border: 0.5px solid rgba(255, 255, 255, 0.08); border-radius: var(--apple-radius-md); padding: 9px 12px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-size: 11px; color: var(--apple-label-secondary); font-weight: 500;">배경 투명도</span>
+                <span id="dividerBgOpacityLabel" style="font-size: 11px; color: #38bdf8; font-weight: 700; font-family: 'Space Grotesk', monospace;">${curOpacityPct}%</span>
+              </div>
+              <input id="dividerBgOpacitySlider" type="range" min="10" max="100" step="2" value="${curOpacityPct}" oninput="setDividerBgOpacity(this.value)" style="width: 100%; accent-color: #38bdf8; cursor: pointer;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 11px; color: var(--apple-label-secondary); font-weight: 500;">배경 표시 영역</span>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: rgba(118, 118, 128, 0.22); padding: 3px; border-radius: 8px;">
+                <button type="button" onclick="setDividerBgMode('right')" style="padding: 5px 6px; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; background: ${!isFullBg ? '#0071e3' : 'transparent'}; color: ${!isFullBg ? '#ffffff' : '#94a3b8'};">우측 54%</button>
+                <button type="button" onclick="setDividerBgMode('full')" style="padding: 5px 6px; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; background: ${isFullBg ? '#0071e3' : 'transparent'}; color: ${isFullBg ? '#ffffff' : '#94a3b8'};">전체 100%</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="admin-btn" onclick="resetDividerBgImage()" title="배경 이미지·투명도·영역을 기본값으로 복원">
+            <div class="btn-left">
+              <i data-lucide="rotate-ccw" style="width: 13px; height: 13px; color: #ff9f0a;"></i>
+              <span>기본 배경 복원</span>
+            </div>
+          </button>
         `;
       } else if (info.type === 'project') {
         const hasAward = currentPage && !!currentPage.querySelector('.project-award-banner')?.innerHTML.trim();
@@ -60026,6 +62202,79 @@ BIM 모델 ISO (단면)
       if (input) input.click();
     }
 
+    // 간지(Section Divider) 배경 이미지 제어 헬퍼
+    function getCurrentDividerBgElements() {
+      const allPages = getAllPages();
+      const currentPage = allPages[currentBrochurePage];
+      if (!currentPage) return { currentPage: null, bgImg: null, bgWrap: null };
+      const bgImg = currentPage.querySelector('.divider-bg-img') || currentPage.querySelector('.a4-page-divider img');
+      const bgWrap = bgImg ? bgImg.parentElement : null;
+      return { currentPage, bgImg, bgWrap };
+    }
+
+    function triggerDividerBgImagePicker() {
+      const { bgImg } = getCurrentDividerBgElements();
+      if (!bgImg) {
+        if (window.showAdminToast) showAdminToast('⚠️ 현재 간지 페이지에서 배경 이미지를 찾을 수 없습니다.');
+        return;
+      }
+      selectTargetImage(bgImg);
+      const fileInput = document.getElementById('adminImageFileInput');
+      if (fileInput) {
+        fileInput.value = '';
+        fileInput.click();
+      }
+    }
+
+    function setDividerBgOpacity(percentVal) {
+      const { bgWrap } = getCurrentDividerBgElements();
+      if (!bgWrap) return;
+      const pct = Math.max(10, Math.min(100, Number(percentVal) || 32));
+      bgWrap.style.opacity = (pct / 100).toFixed(2);
+      const lbl = document.getElementById('dividerBgOpacityLabel');
+      if (lbl) lbl.textContent = pct + '%';
+      if (typeof debouncedAutoSave === 'function') debouncedAutoSave();
+    }
+
+    function setDividerBgMode(mode) {
+      const { bgWrap } = getCurrentDividerBgElements();
+      if (!bgWrap) return;
+      if (mode === 'full') {
+        bgWrap.style.width = '100%';
+        bgWrap.style.left = '0';
+        bgWrap.style.right = '0';
+        bgWrap.style.maskImage = 'none';
+        bgWrap.style.webkitMaskImage = 'none';
+      } else {
+        bgWrap.style.width = '54%';
+        bgWrap.style.left = 'auto';
+        bgWrap.style.right = '0';
+        bgWrap.style.maskImage = 'linear-gradient(to left, black 35%, transparent 100%)';
+        bgWrap.style.webkitMaskImage = 'linear-gradient(to left, black 35%, transparent 100%)';
+      }
+      renderAdminContextTools();
+      if (typeof debouncedAutoSave === 'function') debouncedAutoSave();
+    }
+
+    function resetDividerBgImage() {
+      const { currentPage, bgImg, bgWrap } = getCurrentDividerBgElements();
+      if (!currentPage || !bgImg || !bgWrap) return;
+      const catKey = (currentPage.getAttribute('data-category') || 'bim').toLowerCase();
+      const defaultSrc = (window.CATEGORY_META && window.CATEGORY_META[catKey] && window.CATEGORY_META[catKey].bgImg)
+        ? window.CATEGORY_META[catKey].bgImg
+        : 'assets/project_01/point_cloud.png';
+      bgImg.src = defaultSrc;
+      bgWrap.style.opacity = '0.32';
+      bgWrap.style.width = '54%';
+      bgWrap.style.left = 'auto';
+      bgWrap.style.right = '0';
+      bgWrap.style.maskImage = 'linear-gradient(to left, black 35%, transparent 100%)';
+      bgWrap.style.webkitMaskImage = 'linear-gradient(to left, black 35%, transparent 100%)';
+      renderAdminContextTools();
+      saveBrochureChanges(false);
+      if (window.showAdminToast) showAdminToast('간지 배경 이미지가 기본값으로 복원되었습니다.');
+    }
+
     // Window 바인딩
     window.detectCurrentPageType = detectCurrentPageType;
     window.renderAdminContextTools = renderAdminContextTools;
@@ -60033,6 +62282,10 @@ BIM 모델 ISO (단면)
     window.changeCurrentDividerCategory = changeCurrentDividerCategory;
     window.quickRebalance360 = quickRebalance360;
     window.triggerPageImagePicker = triggerPageImagePicker;
+    window.triggerDividerBgImagePicker = triggerDividerBgImagePicker;
+    window.setDividerBgOpacity = setDividerBgOpacity;
+    window.setDividerBgMode = setDividerBgMode;
+    window.resetDividerBgImage = resetDividerBgImage;
 
     
     // =============================================================
