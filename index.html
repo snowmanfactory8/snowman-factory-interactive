@@ -6219,6 +6219,9 @@ BIM 모델 ISO (단면)
         <button class="tool-icon-btn" title="처음 인트로 화면으로" onclick="returnToIntro()">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" aria-hidden="true" style="width: 17px; height: 17px;" class="lucide lucide-home"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
         </button>
+        <button class="tool-icon-btn" id="btnShareLink" title="공유 링크 복사" onclick="copyShareBrochureLink()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" aria-hidden="true" style="width: 16px; height: 16px;" class="lucide lucide-share-2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+        </button>
         <button class="tool-icon-btn" id="btnAdminTrigger" title="관리자 편집 모드 (단축키: Ctrl+Shift+A)" onclick="openAdminModal()">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" style="width: 16px; height: 16px; color: #60a5fa;" class="lucide lucide-lock"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
         </button>
@@ -64119,6 +64122,56 @@ BIM 모델 ISO (단면)
       setTimeout(fallbackRestore, 1000);
     }
     window.exportBrochureToPdf = exportBrochureToPdf;
+
+    // 지명원 공유 링크 클립보드 복사
+    async function copyShareBrochureLink() {
+      const shareUrl = /^https?:/i.test(window.location.protocol)
+        ? (window.location.origin + window.location.pathname)
+        : window.location.href;
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        }
+      } catch (e) {}
+
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      const btn = document.getElementById('btnShareLink');
+      if (copied && btn) {
+        if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+        btn.style.color = '#34d399';
+        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 16px; height: 16px;"><path d="M20 6 9 17l-5-5"></path></svg>';
+        clearTimeout(btn.__shareResetTimer);
+        btn.__shareResetTimer = setTimeout(() => {
+          btn.style.color = '';
+          if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+        }, 1800);
+      }
+
+      if (copied) {
+        if (typeof showAdminToast === 'function') {
+          showAdminToast('🔗 공유 링크가 클립보드에 복사되었습니다.');
+        }
+      } else {
+        window.prompt('아래 공유 링크를 복사하세요:', shareUrl);
+      }
+    }
+    window.copyShareBrochureLink = copyShareBrochureLink;
 
     // =============================================================
     // CUSTOM PROJECT SPLIT LAYOUT & RATIO BUILDER ENGINE
